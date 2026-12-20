@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>To-Do List</h1>
+      <p class="subtitle">Tasks are saved locally in your browser.</p>
+    </header>
+
+    <form id="todo-form" class="todo-form" autocomplete="off">
+      <label class="sr-only" for="task-input">New task</label>
+      <input
+        id="task-input"
+        type="text"
+        placeholder="Add a new task..."
+        maxlength="200"
+        required
+      >
+      <button type="submit" class="btn-add">Add</button>
+    </form>
+
+    <div class="toolbar" aria-label="Task controls">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+        <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Done</button>
+      </div>
+      <p id="task-count" class="task-count" aria-live="polite">0 left</p>
+    </div>
+
+    <ul id="task-list" class="task-list" aria-label="Tasks"></ul>
+    <p id="empty-state" class="empty-state">No tasks yet. Add one above.</p>
+
+    <footer class="app-footer">
+      <button type="button" id="clear-completed" class="btn-clear">Clear Completed</button>
+    </footer>
+  </main>
+</body>
+</html>
